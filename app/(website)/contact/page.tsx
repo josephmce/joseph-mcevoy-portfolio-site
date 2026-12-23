@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Container } from "@/components/layout/Container";
+import { CvButton } from "@/components/ui/CvButton";
 
 export const metadata = pageMetadata("Contact", "Contact Joseph McEvoy to discuss a website, web application, UX/UI project, role or collaboration.", "/contact");
 
@@ -51,6 +52,13 @@ export default function ContactPage() {
               >
                 View GitHub ↗
               </a>
+            </div>
+            <div className="social-card cv-card">
+              <span className="social-wordmark">My CV</span>
+              <p className="social-card-description">
+                Full-stack software engineering, UX/UI design and project impact.
+              </p>
+              <CvButton />
             </div>
           </aside>
         </div>

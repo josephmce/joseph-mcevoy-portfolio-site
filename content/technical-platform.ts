@@ -3,6 +3,11 @@ import type { GalleryItem, Project } from "@/types/content";
 const imagePath = "/images/projects/technical-platform";
 
 const updatedScreenshots: GalleryItem[] = [
+  { src: `${imagePath}/updated/dashboard-latest.png`, alt: "Latest Technical Platform dashboard with reporting filters, summary cards, Report Overview controls and customer charts", caption: "Latest dashboard and reporting controls" },
+  { src: `${imagePath}/updated/rich-text-editor-word-paste.png`, alt: "New rich-text editor displaying formatted content pasted from Word, including headings and a comparison table", caption: "New rich-text editor: pasted Word content" },
+  { src: `${imagePath}/updated/rich-text-editor-powerpoint-paste.png`, alt: "New rich-text editors showing content pasted from another editor and from a PowerPoint presentation", caption: "New rich-text editor: content from other editors and PowerPoint" },
+  { src: `${imagePath}/updated/report-overview-history.png`, alt: "Past report overviews modal showing previous entries and restore actions over the dashboard", caption: "Report Overview history" },
+  { src: `${imagePath}/updated/powerpoint-preview.png`, alt: "PowerPoint attachment displayed in the shared file preview modal with slide navigation and a download control", caption: "PowerPoint attachment preview" },
   { src: `${imagePath}/updated/dashboard-filters.webp`, alt: "Updated Technical Platform dashboard with date, customer and technical group filters above reporting widgets", caption: "Dashboard and reporting filters" },
   { src: `${imagePath}/updated/dashboard-overview.webp`, alt: "Full dashboard showing project totals, customer charts, project priorities and market sector reporting", caption: "Dashboard overview" },
   { src: `${imagePath}/updated/technical-projects-list.webp`, alt: "Technical Projects directory with search, filters, status indicators and project links", caption: "Technical Projects list" },
@@ -84,7 +89,7 @@ export const technicalPlatform: Project = {
       blocks: [
         { type: "paragraph", text: "I modernised CCL Design's Technical Platform to make technical project information easier to find, update and review. The application brings project details, research, trials, actions, progress updates and supporting documents together in one workspace." },
         { type: "paragraph", text: "The work covered the interface and the behaviour behind it: how users enter formatted content, distinguish saved information from open edits, review previous updates and navigate between related projects." },
-        { type: "paragraph", text: "The platform is live and has continued to evolve since these screenshots were captured, including the addition of a new rich-text editor." },
+        { type: "paragraph", text: "The platform is live. The latest screenshots show the new rich-text editor, updated dashboard, Report Overview history and PowerPoint attachment previews alongside earlier views of the modernised interface." },
       ],
     },
     {
@@ -98,7 +103,7 @@ export const technicalPlatform: Project = {
       title: "The challenge",
       blocks: [
         { type: "paragraph", text: "The existing application supported a wide range of technical records, but its editing experience varied between sections. Some fields opened directly in editable forms, while others required an Edit action. Save controls did not always make their scope clear." },
-        { type: "paragraph", text: "The rich-text editor also made it difficult to bring information across from Office documents. Pasted content could lose formatting, wide tables could stretch the page, and attachment previews were inconsistent." },
+        { type: "paragraph", text: "The previous rich-text editor also made it difficult to bring information across from Office documents. Pasted content could lose formatting, wide tables could stretch the page, and attachment previews were inconsistent." },
         { type: "paragraph", text: "Project progress presented another limitation. Updating the tracker replaced the previous information, making it difficult to follow how a project had developed over time." },
       ],
     },
@@ -111,10 +116,11 @@ export const technicalPlatform: Project = {
         { type: "heading", text: "2. Edit in context" },
         { type: "paragraph", text: "Editing opens the relevant fields with a visible editing badge and highlighted border. A modern rich-text editor supports formatted text, tables and supported clipboard content from Word, Excel and PowerPoint." },
         { type: "paragraph", text: "Tab indicators and an editing dropdown help users find open editors and identify unsaved changes." },
-        { type: "image", item: { src: `${imagePath}/updated/unsaved-edits-navigation.webp`, alt: "Editing dropdown showing open project sections beside a rich-text editor and unsaved changes indicator", caption: "Open editors and unsaved changes remain visible while users move between sections.", width: 1889, height: 908 } },
+        { type: "image", item: { src: `${imagePath}/updated/rich-text-editor-word-paste.png`, alt: "New rich-text editor with headings and a formatted table pasted from Word", caption: "The latest editor displays pasted Word content, including headings and tables, within the project record.", width: 1903, height: 904 } },
         { type: "heading", text: "3. Save and review previous updates" },
         { type: "paragraph", text: "Save and Cancel controls remain available at the bottom right while editing. Saving a new tracker update creates a separate entry, while previous updates remain accessible through a history popup." },
         { type: "paragraph", text: "The Report Overview follows a similar approach, keeping earlier entries available for review." },
+        { type: "image", item: { src: `${imagePath}/updated/report-overview-history.png`, alt: "Past report overviews modal listing previous entries with restore actions", caption: "Earlier Report Overview entries can be reviewed and restored from the history modal.", width: 1915, height: 903 } },
         { type: "image", item: { src: `${imagePath}/updated/project-tracker-edit-mode.webp`, alt: "Project Tracker update form with separate update, next steps and next milestone fields and Save and Cancel controls", caption: "New tracker updates are saved as separate entries, preserving earlier progress information.", width: 1794, height: 1055 } },
       ],
     },
@@ -142,7 +148,7 @@ export const technicalPlatform: Project = {
     {
       title: "Updated Technical Platform",
       blocks: [
-        { type: "paragraph", text: "These screenshots and the animated editing walkthrough show an earlier stage of the modernised interface. Updated screenshots reflecting the latest live version, including the new rich-text editor, are coming soon." },
+        { type: "paragraph", text: "The gallery starts with the latest dashboard, rich-text editor, report history and PowerPoint preview screenshots. These show content pasted from Word, PowerPoint and another editor. Earlier views of the modernised platform and the animated editing walkthrough follow, documenting how the interface has evolved." },
         { type: "slider", label: "Updated Technical Platform screenshots", items: updatedScreenshots },
       ],
     },

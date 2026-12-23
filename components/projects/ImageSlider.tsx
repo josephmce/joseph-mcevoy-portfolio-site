@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import type { GalleryItem } from "@/types/content";
+import { ImagePreview } from "@/components/projects/ImagePreview";
 
 type ImageSliderProps = {
   items: GalleryItem[];
@@ -12,6 +13,7 @@ type ImageSliderProps = {
 export function ImageSlider({ items, label = "Project screenshots" }: ImageSliderProps) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [preview, setPreview] = useState<GalleryItem | null>(null);
 
   if (!items.length) return null;
 
@@ -43,9 +45,10 @@ export function ImageSlider({ items, label = "Project screenshots" }: ImageSlide
       >
         {items.map((item, index) => (
           <figure className="image-slider-slide" key={item.src} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${items.length}`}>
-            <div className="image-slider-image">
+            <button type="button" className="image-slider-image" onClick={() => setPreview(item)} aria-label={`Open image preview: ${item.alt}`} aria-haspopup="dialog">
               <Image src={item.src} alt={item.alt} fill unoptimized={item.src.toLowerCase().endsWith(".gif")} sizes="(max-width: 1152px) 100vw, 1120px" />
-            </div>
+              <span className="image-slider-preview-hint">Click to enlarge</span>
+            </button>
             {item.caption ? <figcaption>{item.caption}</figcaption> : null}
           </figure>
         ))}
@@ -62,6 +65,7 @@ export function ImageSlider({ items, label = "Project screenshots" }: ImageSlide
           <span className="image-slider-count" aria-live="polite" aria-atomic="true">{active + 1} / {items.length}</span>
         </div>
       ) : null}
+      {preview ? <ImagePreview key={preview.src} item={preview} onClose={() => setPreview(null)} /> : null}
     </div>
   );
 }

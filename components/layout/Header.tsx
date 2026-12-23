@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Container } from "@/components/layout/Container";
 import { Brand } from "@/components/ui/Brand";
+import { CvButton } from "@/components/ui/CvButton";
 
 const navigation = [
   { href: "/", label: "Home" },
@@ -41,6 +42,7 @@ export function Header() {
                 </Link>
               </li>
             ))}
+            <li><CvButton className="button button-small button-outline nav-cv-button" /></li>
           </ul>
         </nav>
       </Container>

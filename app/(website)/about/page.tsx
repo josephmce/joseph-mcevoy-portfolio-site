@@ -1,8 +1,10 @@
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
+import { CvButton } from "@/components/ui/CvButton";
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
+import { workHistory } from "@/content/work-history";
 
 export const metadata = pageMetadata("About", "Meet Joseph McEvoy, a full-stack developer and UX/UI designer with 14 years of experience spanning research, interface design, database architecture and deployment.", "/about");
 
@@ -20,6 +22,7 @@ export default function AboutPage() {
             Learn more about my journey, my skills, and how I combine design
             and development to build great digital experiences.
           </p>
+          <CvButton className="button" />
         </div>
 
         <div className="about-hero-art">
@@ -78,6 +81,28 @@ export default function AboutPage() {
               {professionalTags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section className="about-section work-history-section" aria-labelledby="work-history-title">
+        <Container>
+          <div className="work-history-heading">
+            <span className="mini-label">Experience</span>
+            <h2 id="work-history-title">Work history</h2>
+            <p>My journey from web and graphic design to full-stack software development.</p>
+          </div>
+          <ol className="work-history-timeline" role="list">
+            {workHistory.map((job) => (
+              <li className="work-history-item" key={`${job.company}-${job.period}`}>
+                <p className="work-history-period">{job.period}</p>
+                <div className="work-history-card">
+                  <h3>{job.company}</h3>
+                  <p className="work-history-role">{job.role}</p>
+                  <p className="work-history-summary">{job.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
 

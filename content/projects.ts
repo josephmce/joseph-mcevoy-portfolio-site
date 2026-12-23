@@ -341,7 +341,10 @@ export const projects: Project[] = [
   imageSlider: [
     { src: "/images/projects/webhub/webhub-1.png", alt: "WebHub dashboard with translation statistics and quick actions", caption: "Dashboard" },
     { src: "/images/projects/webhub/webhub-2.png", alt: "WebHub vacancy management with filters and job listings", caption: "Vacancy management" },
-    { src: "/images/projects/webhub/webhub-3.png", alt: "WebHub news article listing with search and publication status", caption: "News articles" },
+    { src: "/images/projects/webhub/news-articles.png", alt: "Updated WebHub news article list with search, category and status filters, publication dates and language coverage", caption: "News articles" },
+    { src: "/images/projects/webhub/news-article-creation.gif", alt: "Animated walkthrough of creating a news article in WebHub", caption: "Creating a news article" },
+    { src: "/images/projects/webhub/webhub-image-optimization-0.png", alt: "WebHub optimising and uploading a profile image with a progress indicator and preview", caption: "Image optimisation: upload in progress" },
+    { src: "/images/projects/webhub/webhub-image-optimization-1.jpg", alt: "WebHub image upload completed with an optimised preview, file sizes and storage savings", caption: "Image optimisation: upload results" },
     { src: "/images/projects/webhub/webhub-4.png", alt: "WebHub content translations table comparing supported languages", caption: "Content translations" },
     { src: "/images/projects/webhub/webhub-5.png", alt: "WebHub translation editor showing the resource group and translation key", caption: "Editing a translation" },
     { src: "/images/projects/webhub/webhub-6.png", alt: "WebHub language value editor for English, German, Spanish and Chinese", caption: "Language values" },
@@ -363,6 +366,7 @@ export const projects: Project[] = [
     "I initially supported RESX export for the legacy Web Forms site, recording generation history. Keeping this compatibility layer allowed the editorial application to develop alongside the public site's migration.",
     "I brought vacancy editing into WebHub while retaining the schema I developed in 2022 and the existing recruitment workflows. News article management replaced the previous Umbraco integration, with people profiles available in the same application.",
     "I developed reusable drag-and-drop content blocks so editors can create and customise article layouts themselves. A reusable TypeScript rich text editor, also used in the project management platform, gives authors consistent formatting controls.",
+    "Image uploads now show optimisation progress, a preview and the resulting file size and savings before publication. The gallery includes this workflow alongside an animated walkthrough of creating a news article.",
     "SQL Server audit logging records content changes and user activity, making it easier to trace updates and investigate issues.",
     "I worked through form submissions, resource handling and database configuration to make the editing workflow reliable within the SQL Server and IIS environment."
   ],

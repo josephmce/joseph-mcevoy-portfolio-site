@@ -1,4 +1,5 @@
 import type { Project } from "@/types/content";
+import { technicalPlatform } from "@/content/technical-platform";
 
 // Portfolio projects migrated from the previous Framer portfolio.
 // Image files are downloaded into /public/images/projects by the companion
@@ -11,18 +12,19 @@ const cclContentStatus = [
 ];
 
 export const projects: Project[] = [
+  technicalPlatform,
 {
   "id": "global-it-database",
   "order": 3,
   "title": "Global IT Database",
   "slug": "global-it-database",
-  "summary": "An enterprise IT management application in development to replace CCL's PowerApps system, bringing global site records, verification, reporting and external asset inventories into one interface.",
+  "summary": "A live enterprise IT management application replacing CCL's Power Apps system, bringing global site records, verification, reporting and external asset inventories into one interface.",
   "featured": false,
   "client": "CCL Design / CCL Industries",
   "role": "Full Stack Web Developer & UX/UI Designer",
-  "status": "In development",
-  "scope": "UX/UI design, full-stack .NET development, relational data modelling and JSON processing",
-  "headlineOutcome": "Working foundation for global site management, mapping, verification, reporting and external asset inventories. Development is ongoing.",
+  "status": "Live",
+  "scope": "UX/UI design, full-stack .NET development, SQL Server, compliance workflows and enterprise APIs",
+  "headlineOutcome": "Replaced Power Apps for IT operations supporting over 9,000 CCL employees, removing dependency on Power Platform licensing.",
   "categories": [
     {
       "title": "Web Development",
@@ -54,6 +56,8 @@ export const projects: Project[] = [
     "Razor",
     "Entity Framework Core",
     "SQL Server",
+    "Microsoft Entra ID",
+    "REST APIs",
     "HTML",
     "CSS",
     "JavaScript",
@@ -77,7 +81,7 @@ export const projects: Project[] = [
         },
         {
           "type": "paragraph",
-          "text": "I'm responsible for the UX/UI design and full-stack development of the platform, replacing the existing PowerApps solution with a custom ASP.NET Core MVC application backed by a relational SQL Server database."
+          "text": "I'm responsible for the UX/UI design and full-stack development of the platform. The live application replaces the previous Power Apps solution with a custom ASP.NET Core MVC application backed by a relational SQL Server database."
         },
         {
           "type": "paragraph",
@@ -155,7 +159,7 @@ export const projects: Project[] = [
         },
         {
           "type": "paragraph",
-          "text": "I implemented quarterly verification workflows, including shared review deadlines, verification windows and automatically calculated status indicators."
+          "text": "I developed role-based workflows for quarterly site verification and annual IT policy sign-off, automating renewal schedules, overdue status calculations, historical tracking and reporting across global operations."
         },
         {
           "type": "paragraph",
@@ -164,6 +168,18 @@ export const projects: Project[] = [
         {
           "type": "paragraph",
           "text": "Change history also captures updates to site information, supporting accountability and ongoing data maintenance."
+        },
+        {
+          "type": "heading",
+          "text": "Authentication, Permissions & Enterprise Integration"
+        },
+        {
+          "type": "paragraph",
+          "text": "Microsoft Entra ID authentication and role-based, site-specific authorisation support five access levels. Server-side permissions apply across pages, API endpoints and administrative features, combining user roles with site contact assignments. This removes the need for additional Windows accounts and reduces access-related IT support requests."
+        },
+        {
+          "type": "paragraph",
+          "text": "I designed and developed RESTful APIs in ASP.NET Core so Corporate IT can integrate Global IT data with other enterprise applications, reducing duplicate data entry."
         },
         {
           "type": "heading",
@@ -199,16 +215,16 @@ export const projects: Project[] = [
         },
         {
           "type": "paragraph",
-          "text": "Git and GitHub are used for version control, tracking code changes throughout the project's ongoing development."
+          "text": "I introduced Git and GitHub to the development team, establishing shared workflows for version control, branching, pull requests and code reviews to improve collaboration and code quality."
         }
       ]
     },
     {
-      "title": "Outcome So Far",
+      "title": "Impact",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Global IT Database now provides a working foundation for managing and maintaining IT information across CCL's global sites."
+          "text": "The live ASP.NET Core application supports IT operations serving over 9,000 CCL employees. Replacing the legacy Power Apps solution removed dependency on Power Platform licensing and improved scalability, maintainability and flexibility for enterprise integrations."
         },
         {
           "type": "paragraph",
@@ -216,11 +232,11 @@ export const projects: Project[] = [
         },
         {
           "type": "paragraph",
-          "text": "The project demonstrates the integration of UX/UI design, full-stack .NET development, relational data modelling and structured JSON processing within a single enterprise application."
+          "text": "Automated verification and policy sign-off workflows make recurring compliance reviews easier to track, while enterprise APIs reduce duplicate data entry and provide a shared source of IT information."
         },
         {
           "type": "paragraph",
-          "text": "Development is ongoing, with continued refinement focused on usability, data quality, reliability and additional functionality."
+          "text": "Further refinement focuses on usability, data quality, reliability and additional functionality."
         }
       ]
     }
@@ -266,7 +282,7 @@ export const projects: Project[] = [
 {
   id: "webhub",
   scope: "Database design, full-stack development and editorial workflows",
-  headlineOutcome: "One editing workflow for translations, URLs, news, vacancies and people profiles.",
+  headlineOutcome: "75% less multilingual page development time and approximately 90% less time coordinating content updates with developers.",
   relatedProjectSlugs: ["ccl-design-website-2026"],
   contentStatus: cclContentStatus,
   workflow: {
@@ -315,6 +331,7 @@ export const projects: Project[] = [
     "HTML",
     "CSS",
     "JavaScript",
+    "TypeScript",
     "RESX resource files",
     "Git/GitHub",
     "IIS",
@@ -345,16 +362,20 @@ export const projects: Project[] = [
     "The Razor administration screens provide search, filtering and contextual editing. The translation walkthrough above shows how comparing and updating language values fits into a single task.",
     "I initially supported RESX export for the legacy Web Forms site, recording generation history. Keeping this compatibility layer allowed the editorial application to develop alongside the public site's migration.",
     "I brought vacancy editing into WebHub while retaining the schema I developed in 2022 and the existing recruitment workflows. News article management replaced the previous Umbraco integration, with people profiles available in the same application.",
+    "I developed reusable drag-and-drop content blocks so editors can create and customise article layouts themselves. A reusable TypeScript rich text editor, also used in the project management platform, gives authors consistent formatting controls.",
+    "SQL Server audit logging records content changes and user activity, making it easier to trace updates and investigate issues.",
     "I worked through form submissions, resource handling and database configuration to make the editing workflow reliable within the SQL Server and IIS environment."
   ],
   outcome: [
-    "Editors can maintain the website's supported content types through one application rather than separate tools and resource files. The language and resource model provides a foundation for adding further content and translations."
+    "WebHub and the shared website templates reduced multilingual page development time by 75%, eliminating the need to build separate pages for English, German, Spanish and Chinese.",
+    "Marketing, HR and translation teams can manage website content independently, reducing time spent coordinating updates with developers by approximately 90%. Bringing the existing vacancy functionality into WebHub also improved its visibility and adoption.",
+    "The reusable rich text editor eliminated formatting-related support tickets, while audit logging improved accountability and reduced the time needed to investigate content changes."
   ],
 },
 {
   id: "ccl-design-website-2026",
   scope: "Whole-site .NET 10 migration, multilingual routing and SQL Server publishing",
-  headlineOutcome: "Four languages on shared templates, with translations and URLs managed centrally in WebHub.",
+  headlineOutcome: "Average Lighthouse performance rose from 65 to 87 on mobile and 90 to 99 on desktop across 63 benchmarked pages.",
   relatedProjectSlugs: ["webhub"],
   contentStatus: cclContentStatus,
   order: 1,
@@ -426,15 +447,18 @@ export const projects: Project[] = [
     "I implemented culture-aware routing, translated URL slugs and language switching for all four languages. Canonical and hreflang tags, redirect mappings and dynamic sitemaps preserve the relationship between language variants and older addresses.",
     "The public site consumes content managed in WebHub. For translations, reading directly from the database means saved editorial changes appear instantly without exporting or deploying resource files. The connected WebHub case study explains how editors make those changes.",
     "I removed the Umbraco news integration and implemented its replacement schema. Vacancies retained the SQL Server schema I originally developed in 2022, which was still in use when I returned; vacancies were never managed through Umbraco.",
-    "I refined responsive product, sector and campaign pages in Figma and moved media towards local-first delivery. Error handling, accessibility improvements, regression tools and integration checks supported the migration and cutover."
+    "I refined responsive product, sector and campaign pages in Figma and moved media towards local-first delivery. Error handling, accessibility improvements, regression tools and integration checks supported the migration and cutover.",
+    "I benchmarked 63 pages and used Lighthouse audits to assess performance and accessibility before launch. Image compression, resizing and asset optimisation reduced combined image file sizes from 114.23 MB to 22.70 MB, an 80% reduction."
   ],
   outcome: [
-    "The completed migration gives the website a shared application structure across four languages while retaining its established forms and recruitment workflows. It also provides a more maintainable foundation for future page and content changes."
+    "Across 63 benchmarked pages, average Lighthouse performance scores increased from 65 to 87 on mobile and from 90 to 99 on desktop. Average page weight fell by 60%, and Largest Contentful Paint was reduced by up to 62%.",
+    "Average Lighthouse accessibility scores increased from 89.1 to 99.97, with perfect scores in 125 of 126 pre-launch audits.",
+    "The completed migration gives the website shared templates across four languages, with translations and URLs managed centrally in WebHub. Existing forms and recruitment workflows remain compatible, and canonical URLs, hreflang tags, permanent redirects and dynamic XML sitemaps support international SEO."
   ],
 },
   {
     id: "ccl-design-website",
-    order: 5,
+    order: 6,
     title: "CCL Design Website 2022",
     slug: "ccl-design-website",
     summary:
@@ -443,6 +467,8 @@ export const projects: Project[] = [
     projectDate: "2025-01-25",
     client: "CCL Design",
     role: "Web designer and developer",
+    scope: "Website design and development, SQL Server administration tools and vacancy management",
+    headlineOutcome: "Average monthly contact form submissions grew from 22 to 167, an increase of approximately 660%.",
     categories: [
       { title: "Web Development", slug: "web-development" },
       { title: "Web Design", slug: "web-design" },
@@ -486,6 +512,10 @@ export const projects: Project[] = [
       {
         "title": "Impact",
         "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Average monthly contact form submissions increased from 22 on the previous website to 167 on the new site, an increase of approximately 660%. The redesign gave visitors clearer routes to make an enquiry."
+          },
           {
             "type": "paragraph",
             "text": "The impact of the work I carried out on the site resulted in a 24% reduction in bounce rate & around 34% increase in average session duration, and improved conversion rates through clearer user flows. Also a 130% increase in page views."
@@ -546,6 +576,10 @@ export const projects: Project[] = [
             "text": "I began building the website once I had all the content and prototypes designed. Using ASP.Net & C# as the basis for the site, and less.js css pre-processor to speed up styling."
           },
           {
+            "type": "paragraph",
+            "text": "I also designed and maintained the SQL Server databases and C# administration tools behind website content and customer enquiries. A standalone vacancy management system enabled HR staff to publish and manage job listings independently, without developer involvement."
+          },
+          {
             "type": "link",
             "text": "View video of full site >",
             "href": "https://www.youtube.com/watch?v=LBkwpZdF2Os&list=PL3pdFcvOYHyWaLZZEKd_cSrf542AlXGTl&index=5"
@@ -557,8 +591,8 @@ export const projects: Project[] = [
   {
     id: "web-portal",
     scope: "User research, three redesigns (2022–2025) and a Figma design system",
-    headlineOutcome: "Three portal redesigns delivered; seven dashboard interviews shaped the final redesign.",
-    order: 4,
+    headlineOutcome: "35% less average task completion time and a 26% increase in task completion rates across the portal redesign work.",
+    order: 5,
     title: "Ekco Web Portal",
     slug: "web-portal",
     summary:
@@ -566,7 +600,7 @@ export const projects: Project[] = [
     featured: true,
     projectDate: "2025-08-03",
     employer: "Ekco",
-    role: "UX/UI Designer",
+    role: "Senior UX/UI Designer",
     categories: [
       { title: "UX/UI", slug: "ux-ui" },
       { title: "Web Design", slug: "web-design" },
@@ -587,7 +621,7 @@ export const projects: Project[] = [
         "blocks": [
           {
             "type": "paragraph",
-            "text": "The Ekco portal helps customers manage their cloud and security systems and access service reports. I led UX/UI design across three redesigns between 2022 and 2025, working with product, engineering, cloud and security teams as the platform evolved."
+            "text": "The Ekco portal helps staff and customers manage cloud and cybersecurity services and access service reports across multiple regions, supporting service delivery to over 2,000 organisations and nearly 100,000 users worldwide. I led UX/UI design across three redesigns between 2022 and 2025, working with product, engineering, cloud and security teams as the platform evolved."
           }
         ]
       },
@@ -597,6 +631,29 @@ export const projects: Project[] = [
           {
             "type": "paragraph",
             "text": "The original portal used a generic template. As its services expanded, customers needed clearer routes to reports, more relevant dashboard content and controls they could recognise. The sections below outline the research and interface work behind the final redesign."
+          }
+        ]
+      },
+      {
+        "title": "Impact",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Across the three portal redesigns, I simplified customer and administrative workflows and improved the consistency of design and engineering delivery. The outcomes of this broader work included:"
+          },
+          {
+            "type": "list",
+            "items": [
+              "35% reduction in average task completion time.",
+              "26% increase in task completion rates, informed by user interviews, affinity mapping and Hotjar analytics.",
+              "42% fewer steps to complete common administrative tasks.",
+              "Around 30% less development time through reusable frontend components documented in Storybook.",
+              "20% less design-related development rework through detailed UI specifications, design handovers and implementation reviews."
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "These outcomes relate to the wider redesign and delivery work. The seven dashboard interviews described below specifically shaped the final redesign; they were not a standalone measurement of these results."
           }
         ]
       },
@@ -763,7 +820,7 @@ export const projects: Project[] = [
         "blocks": [
           {
             "type": "paragraph",
-            "text": "I established reusable navigation, dashboard widgets and interface controls, supported by shared styles and interaction patterns. Components and variables in Figma kept the designs consistent and made later iterations easier to maintain."
+            "text": "I established reusable navigation, dashboard widgets and interface controls, supported by shared styles and interaction patterns. Components and variables in Figma kept the designs consistent and made later iterations easier to maintain. I worked with engineers to translate the designs into reusable frontend components documented in Storybook, and reviewed implementations against detailed UI specifications during handover."
           },
           {
             "type": "link",
@@ -796,7 +853,7 @@ export const projects: Project[] = [
   },
   {
     id: "t-shirt-designs-andother-products",
-    order: 7,
+    order: 8,
     title: "T-Shirt Designs (& Other Products)",
     slug: "t-shirt-designs-andother-products",
     summary:
@@ -844,7 +901,7 @@ export const projects: Project[] = [
   },
   {
     id: "b2b-landing-page-design",
-    order: 8,
+    order: 9,
     title: "B2B Landing Page Design",
     slug: "b2b-landing-page-design",
     summary:
@@ -868,7 +925,7 @@ export const projects: Project[] = [
   },
   {
     id: "ecommerce-site-reactjs",
-    order: 6,
+    order: 7,
     title: "React eCommerce Practice Project",
     slug: "ecommerce-site-reactjs",
     summary:
